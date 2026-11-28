@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empréstimos · Livros e jogos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" type="module"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <h1>Empréstimos</h1>
+      <p>Acompanhe seus livros e jogos emprestados.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="cadastro">
+      <h2 id="cadastro">Novo empréstimo</h2>
+      <form id="form">
+        <label>Item <input name="item" required maxlength="100" placeholder="Ex. O Hobbit"></label>
+        <label>Emprestado para <input name="pessoa" required maxlength="100" placeholder="Ex. Ana"></label>
+        <label>Data do empréstimo <input type="date" name="data" required></label>
+        <button type="submit">Registrar</button>
+      </form>
+    </section>
+
+    <p id="mensagem" role="status" aria-live="polite"></p>
+
+    <section class="panel" aria-labelledby="historico">
+      <div class="section-header">
+        <h2 id="historico">Histórico</h2>
+        <label for="filtro">Exibir
+          <select id="filtro">
+            <option value="todos">Todos</option>
+            <option value="pendentes">Pendentes</option>
+            <option value="devolvidos">Devolvidos</option>
+          </select>
+        </label>
+      </div>
+      <ul id="lista"></ul>
+      <p id="vazio" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

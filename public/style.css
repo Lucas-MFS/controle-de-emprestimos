@@ -1,0 +1,44 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #172c24;
+  background: #f1f4ed;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(960px, 92%); margin: 3rem auto; }
+.hero { background: #193f34; color: #f6faf2; padding: 2.25rem; border-radius: 20px; }
+h1 { font-size: clamp(2.3rem, 7vw, 4.2rem); letter-spacing: -.06em; line-height: 1; margin: 0; }
+.hero p { margin: .8rem 0 0; color: #d8e9d8; }
+h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+.panel { padding: 1.4rem; background: #fff; border: 1px solid #dce3d9; border-radius: 16px; margin-top: 1.2rem; }
+form { display: grid; grid-template-columns: 1fr 1fr auto auto; align-items: end; gap: .85rem; }
+label { display: grid; gap: .35rem; font-weight: 650; font-size: .9rem; min-width: 0; }
+input, select, button { font: inherit; min-height: 44px; border-radius: 8px; }
+input, select { width: 100%; padding: .55rem .7rem; border: 1px solid #a9b8ad; background: #fff; color: inherit; }
+button { background: #235541; color: #fff; border: 0; padding: .55rem .9rem; cursor: pointer; font-weight: 650; }
+button:hover { background: #163d2e; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #a4521f; outline-offset: 3px; }
+.section-header { display: flex; justify-content: space-between; align-items: center; gap: .7rem; }
+.section-header h2 { margin: 0; }
+#lista { list-style: none; padding: 0; margin: .8rem 0 0; }
+#lista li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-top: 1px solid #dce3d9; padding: .85rem 0; }
+#lista li:last-child { padding-bottom: 0; }
+.detalhes { min-width: 0; overflow-wrap: anywhere; }
+.detalhes p { margin: .2rem 0 0; color: #475c51; }
+.devolvido { font-size: .9rem; color: #285c45; }
+#vazio { color: #475c51; margin-bottom: 0; }
+#mensagem { color: #235541; }
+#mensagem:empty { margin: 0; }
+#mensagem.erro { color: #a33024; }
+@media (max-width: 720px) {
+  form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  main { margin: 1rem auto; }
+  form { grid-template-columns: 1fr; }
+  #lista li { align-items: flex-start; flex-direction: column; }
+}
