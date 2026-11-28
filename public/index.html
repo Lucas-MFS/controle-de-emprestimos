@@ -3,19 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Empréstimos · Livros e jogos</title>
+  <title>Estante · Controle de empréstimos</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" type="module"></script>
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Estante</a>
+      <span class="topbar-caption">Livros &amp; jogos</span>
+    </div>
+  </div>
   <main>
     <header class="hero">
-      <h1>Empréstimos</h1>
-      <p>Acompanhe seus livros e jogos emprestados.</p>
+      <div class="hero-copy">
+        <h1>Empréstimos</h1>
+        <p>Acompanhe os livros e jogos que você emprestou.</p>
+      </div>
+      <div class="shelf" aria-hidden="true">
+        <span class="book book-green"></span>
+        <span class="book book-cream"></span>
+        <span class="book book-orange"></span>
+        <span class="book book-pink"></span>
+      </div>
     </header>
 
     <section class="panel" aria-labelledby="cadastro">
-      <h2 id="cadastro">Novo empréstimo</h2>
+      <h2 id="cadastro"><span class="section-icon" aria-hidden="true">+</span>Novo empréstimo</h2>
       <form id="form">
         <label>Item <input name="item" required maxlength="100" placeholder="Ex. O Hobbit"></label>
         <label>Emprestado para <input name="pessoa" required maxlength="100" placeholder="Ex. Ana"></label>
@@ -28,7 +42,7 @@
 
     <section class="panel" aria-labelledby="historico">
       <div class="section-header">
-        <h2 id="historico">Histórico</h2>
+        <h2 id="historico"><span class="section-icon history-icon" aria-hidden="true"></span>Histórico</h2>
         <label for="filtro">Exibir
           <select id="filtro">
             <option value="todos">Todos</option>

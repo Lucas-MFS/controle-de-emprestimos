@@ -33,7 +33,9 @@ function mostrar() {
 
   lista.replaceChildren();
   vazio.hidden = registros.length > 0;
-  vazio.textContent = 'Nenhum empréstimo nesta lista.';
+  vazio.textContent = filtro.value === 'todos'
+    ? 'Os empréstimos registrados aparecem aqui.'
+    : 'Nenhum empréstimo neste filtro.';
 
   for (const registro of registros) {
     const linha = document.createElement('li');
@@ -53,12 +55,19 @@ function mostrar() {
       status.textContent = 'Devolvido em ' + formatador.format(new Date(registro.devolvido_em));
       linha.append(status);
     } else {
+      const acoes = document.createElement('div');
+      acoes.className = 'acoes';
+      const status = document.createElement('span');
+      status.className = 'pendente';
+      status.textContent = 'Pendente';
       const botao = document.createElement('button');
       botao.type = 'button';
+      botao.className = 'botao-devolver';
       botao.textContent = 'Marcar devolução';
       botao.setAttribute('aria-label', 'Marcar devolução de ' + registro.item);
       botao.addEventListener('click', () => registrarDevolucao(registro.id, botao));
-      linha.append(botao);
+      acoes.append(status, botao);
+      linha.append(acoes);
     }
     lista.append(linha);
   }
