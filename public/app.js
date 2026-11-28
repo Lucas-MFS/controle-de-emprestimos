@@ -94,7 +94,7 @@ form.addEventListener('submit', async (event) => {
     filtro.value = 'todos';
     mostrar();
     informar('Empréstimo registrado.');
-    form.elements.item.focus();
+    form.elements.namedItem('item').focus();
   } catch (error) {
     informar(error.message, true);
   } finally {
