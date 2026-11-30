@@ -2,6 +2,10 @@
 
 Aplicação para registrar empréstimos de livros e jogos, consultar o histórico e marcar devoluções. Projeto 2 de Desenvolvimento de Software para a Web (ELC1090) da UFSM.
 
+## Demonstração
+
+![Cadastro de um empréstimo e registro da devolução na Estante](./docs/estante.gif)
+
 ## Acesso
 
 [Abrir a Estante](https://estante-lucas-mfs.grittybanjo9.chatgpt.site). A versão pública usa um banco SQLite gerenciado (Cloudflare D1). Use dados fictícios ao testar a demonstração pública.
